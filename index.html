@@ -3,123 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coaching Assistant · Match analysis for grassroots football</title>
-<meta name="description" content="Coaching Assistant turns one camera recording of your match into a coach's report: team and player stats, ratings, video clips of key moments and a training plan.">
+<title>Coaching Assistant: match analysis for grassroots football</title>
+<meta name="description" content="Coaching Assistant turns your match recording into a report your coaching staff can use: ball losses and what followed, player statistics, key moments on video and training priorities.">
 <link rel="icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0b1220;--panel:#121a23;--ground:#f3f4f1;--ink:#141b24;--body:#2b3440;--muted:#5b6470;--accent:#2f66b0;--bright:#4a86e0;--line:#d9ddd6}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--body);background:var(--ground);font-size:18px;line-height:1.6}
-a{color:var(--accent)}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--bright);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-header{background:var(--navy);color:#e9edf3}
-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-nav img{height:52px;width:auto;max-width:60vw;object-fit:contain;display:block}
-nav a.contact{color:#e9edf3;text-decoration:none;font-weight:600;font-size:16px;border:1px solid #3a4658;border-radius:8px;padding:10px 18px}
-nav a.contact:hover{border-color:var(--bright)}
-.hero{padding:88px 0 112px;max-width:760px}
-h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;font-weight:700;margin:0;line-height:1}
-h1{font-size:clamp(44px,6vw,76px);color:#fff;letter-spacing:.005em}
-.hero p{font-size:20px;color:#c6cfdb;max-width:34ch;margin:24px 0 36px}
-.btn{display:inline-block;background:var(--bright);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:8px;font-size:17px}
-.btn:hover{background:#3a74cc}
-section{padding:96px 0}
-.eyebrow{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
-h2{font-size:clamp(34px,4.4vw,52px);color:var(--ink);max-width:20ch}
-.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:s}
-.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:20px}
-.steps li::before{content:counter(s);font-family:Oswald,sans-serif;font-weight:700;font-size:40px;color:var(--accent);display:block;line-height:1;margin-bottom:12px}
-.steps h3,.report h3{margin:0 0 8px;font-size:20px;color:var(--ink)}
-.steps p,.report p{margin:0;font-size:17px}
-.report-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.report{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;margin-top:48px}
-.report div{padding-left:20px;border-left:3px solid var(--bright)}
-.pera{background:var(--panel);color:#d5dbe2}
-.pera .eyebrow{color:var(--bright)}
-.pera h2{color:#fff}
-.pera p{max-width:60ch;font-size:19px;margin:20px 0 0}
-.cta{text-align:left}
-.cta p{max-width:52ch;margin:20px 0 32px}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:15px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:760px){
-  body{font-size:17px}
-  .hero{padding:40px 0 64px}
-  .steps,.report{grid-template-columns:1fr;gap:32px}
-  section{padding:64px 0}
-  nav img{height:34px}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header>
+<header class="site-head">
   <div class="wrap">
-    <nav aria-label="Main">
-      <img src="assets/logo.png" alt="Coaching Assistant" width="1950" height="370">
-      <a class="contact" href="mailto:aali.torabi06@gmail.com?subject=Coaching%20Assistant">Contact</a>
+    <a class="brand" href="index.html"><img src="assets/logo-dark.png" alt="Coaching Assistant, home" width="1950" height="370"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="contact.html">Request a sample report</a>
     </nav>
-    <div class="hero">
-      <div>
-        <h1>Your match video, turned into a coach's report.</h1>
-        <p>Coaching Assistant watches a single-camera recording of your game and shows your staff what happened: who won the ball, where you lost it, and what to train next.</p>
-        <a class="btn" href="mailto:aali.torabi06@gmail.com?subject=Coaching%20Assistant%20for%20our%20club">Ask about your club</a>
-      </div>
-    </div>
   </div>
 </header>
-
 <main>
-  <section aria-labelledby="how">
-    <div class="wrap">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how">You film. We analyse. Your staff coaches.</h2>
-      <ol class="steps">
-        <li><h3>Film the match</h3><p>One wide camera is enough, such as the Veo or tripod footage most clubs already record.</p></li>
-        <li><h3>We analyse it</h3><p>Every player and the ball are tracked on the pitch, and each pass, turnover and restart is named.</p></li>
-        <li><h3>Get the report</h3><p>Stats, player ratings, clips of the key moments and a training plan, ready for the next session.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="report-sec" aria-labelledby="report">
-    <div class="wrap">
-      <p class="eyebrow">What's in the report</p>
-      <h2 id="report">Everything your staff needs from 90 minutes.</h2>
-      <div class="report">
-        <div><h3>Team stats</h3><p>Possession, passing, turnovers and pressing, side by side with the opponent.</p></div>
-        <div><h3>Player stats and ratings</h3><p>Passes, duels, ball wins and losses for every player, with a rating out of 10.</p></div>
-        <div><h3>Clips of the key moments</h3><p>Every ball lost in a dangerous area and every counter-attack, cut and ready to show the team.</p></div>
-        <div><h3>A training plan</h3><p>The problems the match showed, with drills that fix them, based on how professional analysts work.</p></div>
+<div class="wrap">
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <h1 id="h1">Match analysis for clubs that film every game but have no analyst.</h1>
+      <p class="lede">Coaching Assistant turns your match recording into a report your staff can use on the training ground: where you lost the ball, what happened next, and which players drove the game.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="contact.html">Request a sample report</a>
+        <a class="btn btn-plain" href="#how">How it works</a>
       </div>
     </div>
+    <figure class="pitch-fig">
+      <svg viewBox="-20 -20 1090 720" role="img" aria-labelledby="pt pd" xmlns="http://www.w3.org/2000/svg">
+<title id="pt">Illustration of a report page</title><desc id="pd">A pitch with one team's passing sequence, the moment the ball is lost near the halfway line and the opponent's counter-attack towards goal.</desc>
+<rect x="0" y="0" width="1050" height="680" rx="4" fill="#e6ebe3"/>
+<g fill="none" stroke="#b9c4b4" stroke-width="3">
+<rect x="0" y="0" width="1050" height="680"/><line x1="525" y1="0" x2="525" y2="680"/><circle cx="525" cy="340" r="91.5"/>
+<rect x="0" y="138.5" width="165" height="403"/><rect x="0" y="248.5" width="55" height="183"/>
+<rect x="885" y="138.5" width="165" height="403"/><rect x="995" y="248.5" width="55" height="183"/></g>
+<polyline points="180,340 450,300 320,140 600,180 520,480" fill="none" stroke="#121a23" stroke-width="3" stroke-dasharray="10 8"/>
+<polyline points="520,480 560,440" fill="none" stroke="#121a23" stroke-width="3" stroke-dasharray="10 8"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f66b0"/></marker></defs>
+<path d="M560,440 C 450,470 300,420 190,360" fill="none" stroke="#2f66b0" stroke-width="6" marker-end="url(#ah)"/>
+<circle cx="180" cy="340" r="15" fill="#121a23"/>
+<circle cx="320" cy="140" r="15" fill="#121a23"/>
+<circle cx="300" cy="520" r="15" fill="#121a23"/>
+<circle cx="450" cy="300" r="15" fill="#121a23"/>
+<circle cx="520" cy="480" r="15" fill="#121a23"/>
+<circle cx="600" cy="180" r="15" fill="#121a23"/>
+<circle cx="700" cy="400" r="15" fill="#121a23"/>
+<circle cx="780" cy="260" r="15" fill="#121a23"/>
+<circle cx="640" cy="300" r="14" fill="#ffffff" stroke="#2f66b0" stroke-width="4"/>
+<circle cx="720" cy="480" r="14" fill="#ffffff" stroke="#2f66b0" stroke-width="4"/>
+<circle cx="800" cy="380" r="14" fill="#ffffff" stroke="#2f66b0" stroke-width="4"/>
+<circle cx="840" cy="200" r="14" fill="#ffffff" stroke="#2f66b0" stroke-width="4"/>
+<circle cx="900" cy="300" r="14" fill="#ffffff" stroke="#2f66b0" stroke-width="4"/>
+<circle cx="560" cy="400" r="14" fill="#ffffff" stroke="#2f66b0" stroke-width="4"/>
+<g stroke="#b5452f" stroke-width="7" stroke-linecap="round"><line x1="540" y1="420" x2="580" y2="460"/><line x1="580" y1="420" x2="540" y2="460"/></g>
+</svg>
+      <div class="legend" aria-hidden="true"><span><i style="background:#121a23"></i>Your team</span><span><i style="background:#fff;border:2px solid #2f66b0"></i>Opponent</span><span><i style="background:#b5452f;border-radius:2px"></i>Ball lost</span><span><i style="background:#2f66b0;border-radius:2px"></i>Counter-attack</span></div>
+      <figcaption>Illustration of a report page: a passing move, the ball lost near halfway, and the counter-attack that followed.</figcaption>
+    </figure>
   </section>
+</div>
 
-  <section class="pera" aria-labelledby="pera">
-    <div class="wrap">
-      <p class="eyebrow">Built with a real club</p>
-      <h2 id="pera">Developed with Pera FC, Budapest.</h2>
-      <p>Coaching Assistant is built and tested on real matches with the Pera FC coaching staff. Its results are checked against hand-reviewed match video as it develops.</p>
+<section class="section section-white" aria-labelledby="report">
+  <div class="wrap split">
+    <div>
+      <h2 id="report">One report per match, written for coaches.</h2>
+      <p style="margin-top:16px">No dashboards to learn. The report reads like an analyst's notes on the game, with the evidence on video.</p>
     </div>
-  </section>
+    <ul class="contents">
+      <li><h3>Team performance</h3><p>Possession, passing, turnovers and pressing, set against the opponent, with heat maps of where the game was played.</p></li>
+      <li><h3>Player statistics</h3><p>Passes, duels, ball wins and losses for every player, with a match rating.</p></li>
+      <li><h3>Key moments on video</h3><p>Every dangerous ball loss and every counter-attack, clipped and ready for the team meeting.</p></li>
+      <li><h3>Training priorities</h3><p>The problems the match showed, each with drills and a session plan to work on them.</p></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="cta" aria-labelledby="start">
-    <div class="wrap">
-      <p class="eyebrow">Early access</p>
-      <h2 id="start">Want this for your club?</h2>
-      <p>We are working with a small number of clubs in Hungary. Send us one match recording and we will show you what your report looks like.</p>
-      <a class="btn" href="mailto:aali.torabi06@gmail.com?subject=Coaching%20Assistant%20early%20access">Get in touch</a>
-    </div>
-  </section>
-</main>
-
-<footer>
+<section class="section" id="how" aria-labelledby="howh">
   <div class="wrap">
-    <span>© 2026 Coaching Assistant, Budapest</span>
-    <a href="mailto:aali.torabi06@gmail.com">aali.torabi06@gmail.com</a>
+    <h2 id="howh">From final whistle to training session.</h2>
+    <div class="timeline">
+      <div><p class="when">After the match</p><h3>Send the recording</h3><p>One wide camera is enough, such as Veo or a tripod in the stand.</p></div>
+      <div><p class="when">Analysis</p><h3>We break down the game</h3><p>Players and the ball are tracked across the pitch, and every pass, turnover and restart is identified and reviewed.</p></div>
+      <div><p class="when">Before next training</p><h3>Your staff get the report</h3><p>Statistics, clips and training priorities, ready for the video session.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-white" aria-labelledby="club">
+  <div class="wrap club">
+    <div>
+      <h2 id="club">Developed with Pera FC.</h2>
+      <p style="margin-top:16px">Coaching Assistant is built alongside the Pera FC senior team in Budapest. Each feature starts with a question from the coaching staff, and each result is checked against hand-reviewed match video before we rely on it.</p>
+    </div>
+    <div class="facts">
+      <div><strong>Club</strong><span>Pera FC, Budapest</span></div>
+      <div><strong>Team</strong><span>Senior team</span></div>
+      <div><strong>Camera</strong><span>Veo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="cta">
+  <div class="wrap closing">
+    <div>
+      <h2 id="cta">See what your match would look like.</h2>
+      <p style="margin-top:12px">Send us one recording and we will return a sample report.</p>
+    </div>
+    <a class="btn btn-primary" href="contact.html">Request a sample report</a>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Coaching Assistant · Budapest, Hungary</span>
+    <nav aria-label="Footer">
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:aali.torabi06@gmail.com">aali.torabi06@gmail.com</a>
+    </nav>
   </div>
 </footer>
 </body>

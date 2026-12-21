@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Coaching Assistant</title>
+<meta name="description" content="Contact Coaching Assistant about a sample match report for your club.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo-dark.png" alt="Coaching Assistant, home" width="1950" height="370"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About us</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a class="nav-cta" href="contact.html">Request a sample report</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap">
+  <section class="page-head">
+    <h1>Contact</h1>
+    <p class="lede" style="margin-top:20px">Interested in a sample report for your club, or want to know more? Send us a message and we will get back to you.</p>
+  </section>
+  <div class="contact-grid">
+    <form id="contact-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="club">Club</label><input id="club" name="club" autocomplete="organization" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="role">Your role</label>
+          <select id="role" name="role"><option>Head coach</option><option>Assistant coach</option><option>Club director</option><option>Analyst</option><option>Other</option></select></div>
+      </div>
+      <div class="field"><label for="camera">How do you film your matches?</label>
+        <select id="camera" name="camera"><option>Veo</option><option>Another automatic camera</option><option>Phone or tripod</option><option>We do not film yet</option></select></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your league or level, and what you would like to learn from your matches."></textarea></div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="small" style="margin-top:12px">This opens your email app with the message ready to send.</p>
+    </form>
+    <aside class="aside" aria-label="Other ways to reach us">
+      <section><h3>Email</h3><p><a href="mailto:aali.torabi06@gmail.com">aali.torabi06@gmail.com</a></p></section>
+      <section><h3>Based in</h3><p>Budapest, Hungary</p></section>
+      <section><h3>For a sample report, send</h3>
+        <ul><li>A link to one full match recording</li><li>Your team's kit colours</li><li>What you want to work on</li></ul></section>
+    </aside>
+  </div>
+</div>
+</main>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var v = function (id) { return (f.elements[id].value || '').trim(); };
+  var subject = 'Coaching Assistant enquiry' + (v('club') ? ' - ' + v('club') : '');
+  var body = 'Name: ' + v('name') + '\nClub: ' + v('club') + '\nEmail: ' + v('email') + '\nRole: ' + v('role') +
+             '\nFilming: ' + v('camera') + '\n\n' + v('message');
+  window.location.href = 'mailto:aali.torabi06@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Coaching Assistant · Budapest, Hungary</span>
+    <nav aria-label="Footer">
+      <a href="about.html">About us</a>
+      <a href="contact.html">Contact</a>
+      <a href="mailto:aali.torabi06@gmail.com">aali.torabi06@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
