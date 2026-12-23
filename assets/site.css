@@ -122,3 +122,23 @@ textarea{min-height:140px;resize:vertical}
   .brand img{height:32px}
   .nav{gap:18px}
 }
+
+/* phones: logo and menu on one row, hero already carries the main button */
+@media (max-width:600px){
+  .site-head .wrap{min-height:60px;gap:12px;flex-wrap:nowrap}
+  .brand img{height:26px}
+  .nav{gap:14px;flex-wrap:nowrap}
+  .nav a{font-size:14px;white-space:nowrap}
+  .nav a.nav-cta{display:none}
+}
+
+/* form states */
+.field-error{display:none;font-size:13.5px;color:#b3261e;margin-top:6px}
+.field.invalid input,.field.invalid textarea{border-color:#b3261e}
+.field.invalid .field-error{display:block}
+.hp{position:absolute;left:-9999px}
+.form-status{margin:14px 0 0;font-size:15px}
+.form-status.error{color:#b3261e}
+.form-done{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:32px}
+.form-done h2{font-size:26px;margin-bottom:10px}
+button[disabled]{opacity:.6;cursor:wait}

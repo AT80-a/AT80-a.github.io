@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact · Coaching Assistant</title>
 <meta name="description" content="Contact Coaching Assistant about a sample match report for your club.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coaching Assistant">
+<meta property="og:title" content="Contact · Coaching Assistant">
+<meta property="og:description" content="Contact Coaching Assistant about a sample match report for your club.">
+<meta property="og:url" content="https://at80-a.github.io/contact.html">
+<meta property="og:image" content="https://at80-a.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/logo-dark.png" alt="Coaching Assistant, home" width="1950" height="370"></a>
+    <a class="brand" href="index.html"><img src="assets/logo-dark.png" alt="Coaching Assistant, home" width="400" height="76"></a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html">About us</a>
@@ -29,19 +38,20 @@
   <div class="contact-grid">
     <form id="contact-form" novalidate>
       <div class="row2">
-        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="club">Club</label><input id="club" name="club" autocomplete="organization" required></div>
+        <div class="field"><label for="name">Your name</label><input id="name" aria-describedby="name-err" name="name" autocomplete="name" required><p class="field-error" id="name-err">Enter your name.</p></div>
+        <div class="field"><label for="club">Club</label><input id="club" aria-describedby="club-err" name="club" autocomplete="organization" required><p class="field-error" id="club-err">Enter your club.</p></div>
       </div>
       <div class="row2">
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" aria-describedby="email-err" name="email" type="email" autocomplete="email" required><p class="field-error" id="email-err">Enter an email address we can reply to.</p></div>
         <div class="field"><label for="role">Your role</label>
           <select id="role" name="role"><option>Head coach</option><option>Assistant coach</option><option>Club director</option><option>Analyst</option><option>Other</option></select></div>
       </div>
       <div class="field"><label for="camera">How do you film your matches?</label>
         <select id="camera" name="camera"><option>Veo</option><option>Another automatic camera</option><option>Phone or tripod</option><option>We do not film yet</option></select></div>
       <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your league or level, and what you would like to learn from your matches."></textarea></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit">Send message</button>
-      <p class="small" style="margin-top:12px">This opens your email app with the message ready to send.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
     </form>
     <aside class="aside" aria-label="Other ways to reach us">
       <section><h3>Email</h3><p><a href="mailto:aali.torabi06@gmail.com">aali.torabi06@gmail.com</a></p></section>
@@ -53,15 +63,59 @@
 </div>
 </main>
 <script>
-document.getElementById('contact-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var f = e.target;
+(function () {
+  var f = document.getElementById('contact-form');
+  var status = f.querySelector('.form-status');
+  var btn = f.querySelector('button[type=submit]');
   var v = function (id) { return (f.elements[id].value || '').trim(); };
-  var subject = 'Coaching Assistant enquiry' + (v('club') ? ' - ' + v('club') : '');
-  var body = 'Name: ' + v('name') + '\nClub: ' + v('club') + '\nEmail: ' + v('email') + '\nRole: ' + v('role') +
-             '\nFilming: ' + v('camera') + '\n\n' + v('message');
-  window.location.href = 'mailto:aali.torabi06@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-});
+  function check() {
+    var ok = true, first = null;
+    ['name', 'club', 'email'].forEach(function (id) {
+      var el = f.elements[id];
+      var bad = !v(id) || (id === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v(id)));
+      el.closest('.field').classList.toggle('invalid', bad);
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !first) first = el;
+      if (bad) ok = false;
+    });
+    if (first) first.focus();
+    return ok;
+  }
+  ['name', 'club', 'email'].forEach(function (id) {
+    f.elements[id].addEventListener('input', function () {
+      if (this.closest('.field').classList.contains('invalid')) check();
+    });
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = ''; status.className = 'form-status';
+    if (!check()) return;
+    if (v('_honey')) return;
+    btn.disabled = true; btn.textContent = 'Sending...';
+    fetch('https://formsubmit.co/ajax/aali.torabi06@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Coaching Assistant enquiry - ' + v('club'),
+        _template: 'table', _replyto: v('email'),
+        name: v('name'), club: v('club'), email: v('email'),
+        role: v('role'), filming: v('camera'), message: v('message')
+      })
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw 0; }); })
+      .then(function () {
+        var done = document.createElement('div');
+        done.className = 'form-done'; done.setAttribute('tabindex', '-1');
+        done.innerHTML = '<h2>Message sent.</h2><p>Thanks, ' + v('name').replace(/[<>&"]/g, '') +
+          '. We will reply to you within two days.</p>';
+        f.replaceWith(done); done.focus();
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Send message';
+        status.className = 'form-status error';
+        status.innerHTML = 'The message could not be sent. Please email us at <a href="mailto:aali.torabi06@gmail.com">aali.torabi06@gmail.com</a>.';
+      });
+  });
+})();
 </script>
 <footer class="site-foot">
   <div class="wrap">
