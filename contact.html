@@ -49,7 +49,7 @@
       <div class="field"><label for="camera">How do you film your matches?</label>
         <select id="camera" name="camera"><option>Veo</option><option>Another automatic camera</option><option>Phone or tripod</option><option>We do not film yet</option></select></div>
       <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Your league or level, and what you would like to learn from your matches."></textarea></div>
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn btn-primary" type="submit">Send message</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
@@ -90,18 +90,17 @@
     e.preventDefault();
     status.textContent = ''; status.className = 'form-status';
     if (!check()) return;
-    if (v('_honey')) return;
+    if (v('_gotcha')) return;
     btn.disabled = true; btn.textContent = 'Sending...';
-    fetch('https://formsubmit.co/ajax/aali.torabi06@gmail.com', {
+    fetch('https://formspree.io/f/maejldjp', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: 'Coaching Assistant enquiry - ' + v('club'),
-        _template: 'table', _replyto: v('email'),
-        name: v('name'), club: v('club'), email: v('email'),
+                name: v('name'), club: v('club'), email: v('email'),
         role: v('role'), filming: v('camera'), message: v('message')
       })
-    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || String(d.success) !== 'true') throw 0; }); })
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw 0; }); })
       .then(function () {
         var done = document.createElement('div');
         done.className = 'form-done'; done.setAttribute('tabindex', '-1');
