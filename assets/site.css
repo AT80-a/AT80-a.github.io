@@ -1,5 +1,5 @@
 @font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}87,500;87,700;100,400;100,500&display=swap');
+@font-face{font-family:'Archivo';font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
   --paper:#f4f5f2;
@@ -254,3 +254,75 @@ button[disabled]{opacity:.6;cursor:wait}
   .play{width:24px;height:24px}.play::after{left:9px;top:6px}
 }
 @media (max-width:520px){.thirds .t3{display:none}}
+
+/* ---------- about ---------- */
+.about-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:64px;align-items:center;padding:72px 0 80px}
+.about-fig{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 14px}
+.about-fig svg{width:100%;height:auto;display:block}
+.about-fig figcaption{margin-top:6px}
+.sv-lab{font-size:12px;fill:var(--muted);font-family:inherit}
+.sv-h{font-size:14px;font-weight:600;fill:var(--ink);font-family:inherit}
+.sv-t{font-size:13px;fill:var(--body);font-family:inherit}
+.proofs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.proof{border-top:1px solid var(--ink);padding-top:22px;display:flex;flex-direction:column}
+.proof h3{margin-bottom:8px}
+.proof > p{margin:0 0 20px}
+.proof-art{margin-top:auto;background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:18px;font-size:14.5px;min-height:200px}
+.note p{margin:0 0 8px}
+.note-t{font-weight:600;color:var(--ink)}
+.note-t .clip-t{margin-right:6px;color:var(--blue)}
+.note-w{border-left:3px solid var(--blue);padding-left:10px;color:var(--ink)}
+.note-x{font-size:12.5px;color:var(--muted);margin:10px 0 0!important}
+.meter{margin-bottom:16px}
+.meter-top{display:flex;justify-content:space-between;align-items:baseline;color:var(--ink)}
+.meter-top strong{font-size:20px;font-variant-numeric:tabular-nums}
+.meter-bar{height:8px;background:var(--paper);border-radius:2px;margin:6px 0 4px;overflow:hidden}
+.meter-bar .bar{display:block;height:100%;background:var(--blue);transform-origin:left;border-radius:2px}
+.meter p{margin:0;font-size:12.5px;color:var(--muted)}
+.lock{display:flex;gap:18px;align-items:center}
+.lock ul{list-style:none;margin:0;padding:0}
+.lock li{padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink);font-weight:500}
+.lock li:last-child{border-bottom:0}
+.story{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;border-top:1px solid var(--rule)}
+.story::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--ink);transform-origin:left}
+.story li{position:relative;padding:28px 24px 0 0}
+.story li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--white);border:2px solid var(--blue)}
+.story .when{font-size:13.5px;font-weight:500;color:var(--blue);margin-bottom:6px}
+.story h3{margin-bottom:6px}
+.story p{margin:0}
+.founder{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.4fr);gap:56px;align-items:center;margin-top:40px}
+.founder img{width:100%;border-radius:6px;aspect-ratio:4/5;object-fit:cover}
+.founder h3{font-size:28px}
+.founder .role{color:var(--blue);font-weight:500;margin:4px 0 16px}
+.founder p{max-width:56ch}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .about-fig .tk{opacity:0;transition:opacity .3s ease var(--d)}
+  .js .about-fig .hl{opacity:0;transform-box:fill-box;transform-origin:bottom;transform:scaleY(.2);transition:opacity .3s ease var(--d),transform .45s var(--ease) var(--d)}
+  .js .about-fig .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--ease) var(--d)}
+  .js .about-fig .card{opacity:0;transform:translateY(8px);transition:opacity .5s ease 2.9s,transform .5s var(--ease) 2.9s}
+  .js .about-fig.in .tk,.js .about-fig.in .hl,.js .about-fig.in .card{opacity:1;transform:none}
+  .js .about-fig.in .ln{stroke-dashoffset:0}
+  .js .proofs.reveal .proof{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s var(--ease)}
+  .js .proofs.reveal.in .proof{opacity:1;transform:none}
+  .js .proofs.reveal.in .proof:nth-child(2){transition-delay:.15s}
+  .js .proofs.reveal.in .proof:nth-child(3){transition-delay:.3s}
+  .js .story.reveal::before{transform:scaleX(0);transition:transform 1.4s var(--ease)}
+  .js .story.reveal.in::before{transform:none}
+  .js .story.reveal li{opacity:0;transform:translateY(8px);transition:opacity .5s ease var(--d),transform .5s var(--ease) var(--d)}
+  .js .story.reveal.in li{opacity:1;transform:none}
+}
+@media (max-width:860px){
+  .about-head{grid-template-columns:minmax(0,1fr);gap:36px;padding:48px 0 56px}
+  .proofs{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:28px}
+  .proof-art{min-height:0}
+  .story{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--rule);margin-left:6px}
+  .story::before{left:-1px;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:top}
+  .story li{padding:0 0 28px 26px}
+  .story li::before{top:4px;left:-7px}
+  .founder{grid-template-columns:minmax(0,1fr);gap:24px}
+  .founder img{max-width:320px}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:860px){
+  .js .story.reveal::before{transform:scaleY(0)}
+}
